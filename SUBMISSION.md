@@ -27,6 +27,7 @@ Giữ các file chạy, thư viện và bộ chấm của repo đề bài. Bổ 
 ```text
 <root-repo-ca-nhan>/
   run.py
+  src/                         CLI và console được cung cấp sẵn
   lab/                         code thực hành đã sửa trong phạm vi cho phép
   report/individual/
     MSSV_HoTen.md               báo cáo tổng hợp và link đến bằng chứng

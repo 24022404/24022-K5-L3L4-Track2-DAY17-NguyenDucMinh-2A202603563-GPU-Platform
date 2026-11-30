@@ -22,7 +22,7 @@ Không dùng AI để tạo số đo, sửa file kết quả, viết `OPTIMISE.m
 
 Sửa code tại `lab/s1/pipeline.py`, `lab/s2/executors.py`, `lab/s2/demo_spawn.py`, `lab/s2/shard.py`, hàm `policy_queue` trong `lab/s2/policy.py`. Giữ contract tên hàm, start method `spawn` và policy CPU tham chiếu. Tạo sản phẩm của mình trong `submission/`, báo cáo trong `report/individual/`.
 
-Danh sách file khóa chính xác nằm trong [FROZEN.sha256](FROZEN.sha256), gồm helpers, benchmark, chuẩn bị dữ liệu, workload, harness đo, cluster, simulation, trace, shard runner, spawn checker, S3 checker và các file grader được liệt kê. Không sửa file khóa, manifest hash, `run.py` hoặc hạ tầng chấm để thay đổi phép đo/điểm. Cảnh báo FROZEN phải được xử lý trước khi nộp; vi phạm FROZEN bị 0 toàn bài theo [RUBRIC.md](RUBRIC.md).
+Danh sách file khóa chính xác nằm trong [FROZEN.sha256](FROZEN.sha256), gồm helpers, benchmark, chuẩn bị dữ liệu, workload, harness đo, cluster, simulation, trace, shard runner, spawn checker, S3 checker và các file grader được liệt kê. Không sửa file khóa, manifest hash, `run.py`, CLI/console trong `src/` hoặc hạ tầng chấm để thay đổi phép đo/điểm. Cảnh báo FROZEN phải được xử lý trước khi nộp; vi phạm FROZEN bị 0 toàn bài theo [RUBRIC.md](RUBRIC.md).
 
 Repo dùng ký tự xuống dòng LF qua `.gitattributes` để hash giống nhau trên Windows và Linux. Nếu gặp cảnh báo sau khi copy file hoặc đổi môi trường, kiểm tra line ending và báo TA; không sửa `FROZEN.sha256` để hợp thức hóa thay đổi.
 

@@ -97,16 +97,16 @@ Gợi ý trong `docs/` mở ra theo từng lớp. Mở gợi ý đầu tiên tr�
 ## Cấu trúc
 
 ```
-run.py                 một lệnh cho mọi thứ
+run.py                 launcher: một lệnh cho mọi thứ
 CHECKPOINTS.md         năm checkpoint: chuẩn bị, GPU, matrix, cluster, thiết kế
-src/README.md          bản đồ code, input/output và phạm vi chỉnh sửa
+src/                   cli.py điều phối lệnh · console.py định dạng output · README.md
 lab/s1/                pipeline.py (bạn sửa) · bench.py (frozen) · prepare_data.py
 lab/s2/                workloads · executors (sửa) · demo_spawn (sửa) · shard (sửa) · policy (sửa)
                        measure · cluster · sim · trace · iosrv  (frozen)
 lab/s3/check.py        kiểm tính nhất quán của thiết kế (frozen)
 templates/             predictions.yaml · design.yaml · DESIGN.md
 grader/                evaluate.py · thresholds.py · reference_costs.json
-guide/index.html       hướng dẫn trực quan (mở bằng trình duyệt)
+guide/                 index.html · styles.css · app.js · img/ (hướng dẫn offline)
 docs/                  một trang cho mỗi phần, gợi ý theo lớp
 notebooks/             s1_colab.ipynb
 report/individual/     mẫu báo cáo MSSV_HoTen.md, dẫn đến bằng chứng S1/S2/S3
@@ -114,7 +114,7 @@ submission/            mã học viên, dự đoán, phân tích và thiết k�
 results/               kết quả do lệnh sinh ra sau khi chạy
 ```
 
-Code thực hành được giữ ở `lab/`, entry point ở root để giữ đúng import và hợp đồng FROZEN của bộ chấm. `src/README.md` dẫn đến các file này; hãy sửa trực tiếp tại đường dẫn được chỉ định.
+CLI và console dùng chung nằm trong `src/`; chạy qua entry point `run.py` ở root. Code thực hành giữ tại `lab/` để tương thích import và hợp đồng FROZEN của bộ chấm. Xem [src/README.md](src/README.md) để biết input/output và các file học viên được sửa.
 
 ## Hoàn thành và nộp bài
 

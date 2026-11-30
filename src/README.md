@@ -1,6 +1,15 @@
 # Code thực hành · Lab 17
 
-Chạy lệnh từ **root repo**, nơi có `run.py`. Bài này giữ code tại `lab/` để tương thích benchmark, import Python và các đường dẫn đã khóa trong `FROZEN.sha256`. Thư mục `src/` là bản đồ dẫn đến starter hiện có; không sao chép code sang đây để tạo một bản thực thi khác.
+Chạy lệnh từ **root repo**, nơi có `run.py`. CLI được tổ chức trong `src/`; code bài tập và bộ chấm giữ đường dẫn hiện có để tương thích import Python và các hash trong `FROZEN.sha256`.
+
+## Tổ chức source
+
+- [run.py](../run.py): launcher tại root và các tên console mà checker đang import.
+- [src/cli.py](cli.py): parser, điều phối các nhóm lệnh `check`, `s1`, `s2`, `s3`, `status`, `grade`.
+- [src/console.py](console.py): màu, thanh tiến độ và định dạng bảng dùng chung.
+- `lab/s1/`, `lab/s2/`, `lab/s3/`: pipeline, bài tập song song và hạ tầng thực nghiệm.
+- `grader/`: bộ chấm công khai và ngưỡng điểm.
+- `guide/index.html`, `guide/styles.css`, `guide/app.js`: nội dung, giao diện và tương tác của hướng dẫn offline.
 
 ## File bắt đầu chạy và cách chạy
 
@@ -32,4 +41,4 @@ Lệnh kiểm tra sinh `results/env.json`, `results/local.json`. Benchmark và p
 - CP4: [lab/s2/shard.py](../lab/s2/shard.py), hàm `policy_queue` trong [lab/s2/policy.py](../lab/s2/policy.py); giữ policy CPU làm mốc so sánh.
 - CP1–CP5: tạo các file của mình trong `submission/` và `report/individual/`. Dùng mẫu trong `templates/` làm điểm bắt đầu.
 
-Các file khác trong hạ tầng chạy/chấm được cung cấp sẵn. Không chỉnh `run.py`, benchmark, workload, checker hoặc grader để thay đổi cách đo/chấm; danh sách kiểm hash nằm trong [FROZEN.sha256](../FROZEN.sha256). Thử thách bổ sung để trong `submission/yolox/` hoặc tài liệu bằng chứng riêng theo [RUBRIC.md](../RUBRIC.md).
+Các file khác trong hạ tầng chạy/chấm được cung cấp sẵn. Không chỉnh `run.py`, `src/cli.py`, `src/console.py`, benchmark, workload, checker hoặc grader để thay đổi cách đo/chấm; danh sách kiểm hash nằm trong [FROZEN.sha256](../FROZEN.sha256). Thử thách bổ sung để trong `submission/yolox/` hoặc tài liệu bằng chứng riêng theo [RUBRIC.md](../RUBRIC.md).
