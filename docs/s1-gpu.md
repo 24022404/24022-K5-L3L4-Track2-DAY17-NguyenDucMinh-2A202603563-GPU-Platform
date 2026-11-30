@@ -2,6 +2,8 @@
 
 **40 phút · Colab / Kaggle / GPU local · bắt buộc GPU**
 
+Tương ứng **CP2** trong [CHECKPOINTS.md](../CHECKPOINTS.md). Hoàn tất [chuẩn bị môi trường và MSSV](setup.md) trước khi đo. Bài làm cá nhân; xem [RULES.md](../RULES.md) và [SUBMISSION.md](../SUBMISSION.md) để biết quy định chung.
+
 `lab/s1/pipeline.py` train ResNet-18 một epoch trên 10k ảnh 64×64, sau đó phục vụ dự đoán theo batch. Code chạy **đúng**, nhưng **chậm có chủ đích ở nhiều chỗ**. Bài này không cho bạn danh sách những chỗ đó.
 
 ```mermaid
@@ -63,6 +65,8 @@ Mở từng lớp một. Nếu lớp 1 đã đủ thì đừng mở lớp 2.
 - `submission/s1/STACK.md`: chuỗi stack và 2 câu trả lời.
 - `submission/s1/OPTIMISE.md`: với **mỗi** tag, ghi theo dạng *nút thắt mình thấy → mình đổi gì → số trước/sau → vì sao*. Bắt buộc có **ít nhất một thay đổi không giúp gì** kèm lời giải thích.
 - `results/s1/bench_*.json` và `results/s1.json`. Không cần nộp checkpoint.
+
+Báo cáo `report/individual/MSSV_HoTen.md` dẫn đến các bằng chứng trên. Nếu dùng Colab/Kaggle, chuyển cả `env.json`, các benchmark và profile summary về laptop theo [docs/setup.md](setup.md), giữ code và commit ứng với từng tag.
 
 ## Câu hỏi để tự kiểm
 

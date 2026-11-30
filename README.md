@@ -1,9 +1,32 @@
 # LAB 17 · Từ một GPU đến một cụm
 
-> **AI20K · GĐ2 Track 2 · N17 AI Infrastructure & GPU Platform** · 11:00–12:45 trong buổi · nộp bài 12:45–13:00
+> **Bài cá nhân · K5 · dùng chung L3/L4 · Track 2 · Day17**
+> **AI20K · GĐ2 · AI Infrastructure & GPU Platform** · thực hành 11:00–12:45, kiểm tra tiến độ 12:45–13:00.
+> **Hạn nộp: 23:59 GMT+7 ngày học Day17**, theo lịch lớp; mỗi học viên tự nộp link repo trên LMS.
 > LogiX-VN trong bài là công ty **hư cấu**. Dịch vụ dùng làm ví dụ là phân loại ảnh kiện hàng tại trạm phân loại.
 
 Bạn sẽ đo một model trên **GPU thật**, dựng một **cụm worker** ngay trên laptop rồi để nó tự scale, và cuối cùng **thiết kế cách scale một ứng dụng AI do bạn chọn**. Số đo ở phần trước là đầu vào của phần sau.
+
+Repo đề bài: [K5-L3L4-Track2-Day17-GPU-Platform](https://github.com/VinUni-AI20k/K5-L3L4-Track2-Day17-GPU-Platform). Mỗi học viên làm và nộp kết quả của chính mình.
+
+## Mục tiêu học tập và sản phẩm
+
+Sau bài lab, bạn cần giải thích được thời gian của pipeline GPU đi đâu; chọn cách chạy song song phù hợp với công việc Python, thư viện C và IO; và tính số replica, cold start, chi phí cho một ứng dụng AI bằng số liệu đã đo.
+
+Bài nộp gồm code đã sửa, kết quả đo trong `results/`, các phân tích và thiết kế trong `submission/`, cùng báo cáo cá nhân `report/individual/MSSV_HoTen.md` dẫn đến những bằng chứng đó. Rubric có **100 điểm chính và tối đa 10 điểm bonus**, chấm bằng script, TA và vấn đáp 2 phút.
+
+## Chuẩn bị và thứ tự đọc
+
+Bạn cần laptop có **Python ≥ 3.11**, Git, khả năng chạy process theo `spawn` và server IO cục bộ. Phần ① cần GPU NVIDIA hoặc AMD ROCm được PyTorch nhận diện; có thể dùng Colab, Kaggle hoặc GPU local. Môi trường GPU cần PyTorch, torchvision và dữ liệu 10k ảnh; laptop dùng các gói trong `requirements.txt`.
+
+1. Đọc [RULES.md](RULES.md) để biết phạm vi dùng AI và các file được sửa.
+2. Làm bước chuẩn bị trong [docs/setup.md](docs/setup.md).
+3. Theo [CHECKPOINTS.md](CHECKPOINTS.md), mở [src/README.md](src/README.md) để tìm lệnh chạy, input/output và code cần sửa.
+4. Đối chiếu [RUBRIC.md](RUBRIC.md), rồi hoàn tất [SUBMISSION.md](SUBMISSION.md).
+
+Chuẩn bị trước buổi khoảng **15–20 phút**. Trong buổi có 5 phút brief, 40 phút cho ①, 40 phút cho ②, 20 phút cho ③ và 15 phút kiểm tra tiến độ. Bạn hoàn thiện bài trước deadline ở trên; mốc 13:00 là kết thúc phần kiểm tra tại lớp.
+
+## Luồng thực hành
 
 ```mermaid
 flowchart LR
@@ -47,7 +70,7 @@ Hướng dẫn chạy offline, không cần cài gì. Phím ← → để lật 
 ## Bắt đầu
 
 ```bash
-# trước buổi (15–20′) — xem SETUP.md
+# trước buổi (15–20′) — xem docs/setup.md
 python run.py check env        # trên Colab/Kaggle: GPU, driver, CUDA, torch
 python run.py s1 data          # 10k ảnh, ~30 MB
 python run.py check local      # trên laptop: Python, spawn, cổng IO
@@ -55,6 +78,7 @@ python run.py check local      # trên laptop: Python, spawn, cổng IO
 # trong buổi
 python run.py status           # đang ở đâu
 python run.py s1 bench --tag baseline
+# ghi và commit submission/s2/predictions.yaml trước lệnh matrix
 python run.py s2 matrix
 python run.py s3 check
 python run.py grade            # ước tính điểm phần script
@@ -65,7 +89,7 @@ python run.py grade            # ước tính điểm phần script
 | | Mức 1 · ai cũng xong | Mức 2 · phần lõi | Mức 3 · thử thách |
 |---|---|---|---|
 | ① | Đo baseline, sửa 3 thứ dựa trên hint, đọc stack | Profile trước, sửa theo nút thắt, giải thích một bước không giúp gì | YOLOX, ONNX/TensorRT, cold start do compile |
-| ② | Chạy matrix, điền bảng dự đoán | Sửa spawn/pickle/shard, viết `policy_queue` | gloo all-reduce, Ray, free-threaded Python |
+| ② | Ghi dự đoán trước, rồi chạy matrix | Sửa spawn/pickle/shard, viết `policy_queue` | gloo all-reduce, Ray, free-threaded Python |
 | ③ | Ứng dụng + tải + sizing + chi phí | Đủ 8 câu hỏi, manifest hợp lệ, dẫn số từ ①② | Kiến trúc nhiều tầng, so 2 phương án |
 
 Gợi ý trong `docs/` mở ra theo từng lớp. Mở gợi ý đầu tiên trước, chỉ mở gợi ý tiếp theo khi thật sự kẹt.
@@ -74,6 +98,8 @@ Gợi ý trong `docs/` mở ra theo từng lớp. Mở gợi ý đầu tiên tr�
 
 ```
 run.py                 một lệnh cho mọi thứ
+CHECKPOINTS.md         năm checkpoint: chuẩn bị, GPU, matrix, cluster, thiết kế
+src/README.md          bản đồ code, input/output và phạm vi chỉnh sửa
 lab/s1/                pipeline.py (bạn sửa) · bench.py (frozen) · prepare_data.py
 lab/s2/                workloads · executors (sửa) · demo_spawn (sửa) · shard (sửa) · policy (sửa)
                        measure · cluster · sim · trace · iosrv  (frozen)
@@ -83,6 +109,15 @@ grader/                evaluate.py · thresholds.py · reference_costs.json
 guide/index.html       hướng dẫn trực quan (mở bằng trình duyệt)
 docs/                  một trang cho mỗi phần, gợi ý theo lớp
 notebooks/             s1_colab.ipynb
+report/individual/     mẫu báo cáo MSSV_HoTen.md, dẫn đến bằng chứng S1/S2/S3
+submission/            mã học viên, dự đoán, phân tích và thiết kế để chấm
+results/               kết quả do lệnh sinh ra sau khi chạy
 ```
 
-Luật làm bài và cách chấm: [RULES.md](RULES.md) · [RUBRIC.md](RUBRIC.md) · [SUBMISSION.md](SUBMISSION.md).
+Code thực hành được giữ ở `lab/`, entry point ở root để giữ đúng import và hợp đồng FROZEN của bộ chấm. `src/README.md` dẫn đến các file này; hãy sửa trực tiếp tại đường dẫn được chỉ định.
+
+## Hoàn thành và nộp bài
+
+Đặt repo cá nhân theo mẫu `K5-L3L4-Track2-DAY17-HoVaTen-MSSV-GPU-Platform`, dùng tên không dấu và không khoảng trắng. Đổi tên mẫu báo cáo thành `report/individual/MSSV_HoTen.md`; báo cáo dẫn link đến các phân tích S1/S2 và thiết kế S3 để người chấm tìm được bằng chứng.
+
+Chạy `python run.py status`, `python run.py s3 check`, `python run.py grade`; đọc các mục chưa đạt và tự kiểm theo [SUBMISSION.md](SUBMISSION.md). Sau đó commit, push và tự nộp link repo trên LMS trước **23:59 GMT+7 ngày học Day17**. `status` chỉ kiểm tra tiến độ; điểm công khai là ước tính phần script, TA vẫn chấm nội dung và vấn đáp.

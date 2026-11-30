@@ -283,7 +283,7 @@ ul.tight{margin:.2em 0 0;padding-left:1.15em} ul.tight li+li{margin-top:.25em}
 
 <!-- ===================== 0 · COVER ===================== -->
 <section class="slide cover" data-sec="all" data-title="Bắt đầu" data-group="Tổng quan" id="start">
-  <div class="kick">AI20K · GĐ2 Track 2 · N17 <span class="chip">11:00 – 13:00</span></div>
+  <div class="kick">K5 · L3/L4 · Track 2 · Day17 · Bài cá nhân <span class="chip">11:00 – 13:00 tại lớp</span></div>
   <h1>Từ một GPU<br>đến một cụm</h1>
   <p class="sub">Bạn đo một model trên <b>GPU thật</b>, dựng một <b>cụm worker</b> trên laptop và cho nó tự scale, rồi <b>thiết kế cách scale một ứng dụng AI do bạn chọn</b>. Số đo của phần trước là đầu vào của phần sau.</p>
   <div class="flow3">
@@ -298,7 +298,7 @@ ul.tight{margin:.2em 0 0;padding-left:1.15em} ul.tight li+li{margin-top:.25em}
     <div><b>Mang về từ ②</b><span>Biết khi nào nên dùng threads, processes hay async, và scale theo tín hiệu nào.</span></div>
     <div><b>Mang về từ ③</b><span>Một bản thiết kế có số liệu thật, đủ để bảo vệ trước người duyệt ngân sách.</span></div>
   </div>
-  <p class="note" style="margin-top:.9em">LogiX-VN trong bài là công ty <b>hư cấu</b>. Bấm vào một phần để nhảy tới. Chọn <b>mức</b> ở cột trái để mở thêm gợi ý.</p>
+  <p class="note" style="margin-top:.9em">Hạn nộp: <b>23:59 GMT+7 ngày học Day17</b> theo lịch lớp; mỗi người tự nộp link repo trên LMS. Đọc <a href="../CHECKPOINTS.md">checkpoint</a> và <a href="../SUBMISSION.md">quy định nộp bài</a>. LogiX-VN trong bài là công ty <b>hư cấu</b>. Chọn <b>mức</b> ở cột trái để mở thêm gợi ý.</p>
 </section>
 
 <!-- ===================== REPO MAP ===================== -->
@@ -325,7 +325,7 @@ ul.tight{margin:.2em 0 0;padding-left:1.15em} ul.tight li+li{margin-top:.25em}
     <button type="button" style="flex:40;background:var(--s1)" data-k="s1">11:05–11:45<small>① Một GPU</small></button>
     <button type="button" style="flex:40;background:var(--s2)" data-k="s2">11:45–12:25<small>② Một cụm</small></button>
     <button type="button" style="flex:20;background:var(--s3)" data-k="s3">12:25–12:45<small>③ Thiết kế</small></button>
-    <button type="button" style="flex:15;background:#5b6b78" data-k="sub">12:45–13:00<small>nộp</small></button>
+    <button type="button" style="flex:15;background:#5b6b78" data-k="sub">12:45–13:00<small>kiểm tiến độ</small></button>
   </div>
   <div class="body c2" style="margin-top:1.2em">
     <div class="card fill stack" id="tl-detail"></div>
@@ -676,7 +676,7 @@ python run.py s1 export  --tag &lt;tốt-nhất&gt;  <span class="dim"># → res
 
 <!-- ===================== CHECKLIST ===================== -->
 <section class="slide" data-sec="all" data-title="Checklist nộp bài" data-group="Kết thúc" id="submit">
-  <div class="kick">Kết thúc · 12:45–13:00 <span class="chip">đánh dấu được lưu trên trình duyệt này</span></div>
+  <div class="kick">Kiểm tiến độ · 12:45–13:00 <span class="chip">hạn nộp 23:59 GMT+7 ngày học Day17</span></div>
   <h2>Trước khi push</h2>
   <div class="body c2">
     <ul class="check" id="chk">
@@ -687,11 +687,16 @@ python run.py s1 export  --tag &lt;tốt-nhất&gt;  <span class="dim"># → res
       <li><input type="checkbox" id="c5"><label for="c5">③ <code>design.yaml</code>, <code>DESIGN.*</code>, 2–4 manifest, <code>run.py s3 check</code></label></li>
       <li><input type="checkbox" id="c6"><label for="c6"><code>python run.py grade</code> không báo FROZEN thay đổi</label></li>
       <li><input type="checkbox" id="c7"><label for="c7">Chọn sẵn một con số để giải thích trong vấn đáp</label></li>
+      <li><input type="checkbox" id="c8"><label for="c8">Repo cá nhân đúng tên <code>K5-L3L4-Track2-DAY17-HoVaTen-MSSV-GPU-Platform</code></label></li>
+      <li><input type="checkbox" id="c9"><label for="c9">Có báo cáo <code>report/individual/MSSV_HoTen.md</code> và link đến đầy đủ bằng chứng</label></li>
+      <li><input type="checkbox" id="c10"><label for="c10">Đã push code, báo cáo, kết quả và tự nộp link repo trên LMS trước deadline</label></li>
     </ul>
     <div class="stack">
       <pre class="code">python run.py status
+python run.py s3 check
 python run.py grade
-git add submission results/*.json results/s1 results/s2
+git diff --check
+git add lab/s1/pipeline.py lab/s2 report submission results
 git commit -m "LAB17: submit"
 git push</pre>
       <div class="card"><h3>Lệnh hay dùng</h3>
@@ -791,12 +796,12 @@ function seg(groupSel,attr,cb){$$(groupSel).forEach(function(b){b.addEventListen
 
 /* ---------- day timeline ---------- */
 var tlText={
- pre:["Tối hôm trước · 15–20′","<ul class='tight'><li>Colab/Kaggle: <code>python run.py check env</code> và <code>python run.py s1 data</code>.</li><li>Laptop: <code>pip install -r requirements.txt</code> rồi <code>python run.py check local</code>.</li><li>Nộp <code>results/env.json</code> và <code>results/local.json</code>, để TA biết ai chưa có GPU trước 11:00.</li></ul>"],
+ pre:["Tối hôm trước · 15–20′","<ul class='tight'><li>Tạo <code>submission/student.txt</code> gồm một dòng MSSV, dùng cùng giá trị trên GPU và laptop trước khi đo.</li><li>Colab/Kaggle: <code>python run.py check env</code> và <code>python run.py s1 data</code>.</li><li>Laptop: <code>pip install -r requirements.txt</code> rồi <code>python run.py check local</code>.</li><li>Nộp <code>results/env.json</code> và <code>results/local.json</code>, để TA biết ai chưa có GPU trước 11:00.</li></ul>"],
  brief:["11:00 · brief 5′","Bấm chạy <code>s1 bench --tag baseline</code> ngay. Baseline chạy trong lúc bạn đọc đề, nên đừng để GPU ngồi chờ."],
  s1:["① Một GPU · 40′","<ul class='tight'><li>Đọc stack, trả lời 2 câu trong <code>STACK.md</code>.</li><li>Profile → sửa một thứ → bench, ít nhất 3 lượt có speed-up thật.</li><li>Xuất <code>results/s1.json</code> rồi tải về laptop.</li></ul>"],
  s2:["② Một cụm · 40′","<ul class='tight'><li>Ghi dự đoán <b>trước</b>, rồi chạy matrix.</li><li>Sửa spawn và pickle, viết async, đo đường scaling.</li><li>Sửa shard, viết <code>policy_queue</code>, rồi export.</li></ul>"],
  s3:["③ Thiết kế · 20′","Chọn ứng dụng, trả lời 8 câu hỏi, dùng số từ ① và ②. Máy tính sizing ở trang 13 giúp phần số liệu."],
- sub:["Nộp bài · 15′","<code>status</code> → <code>grade</code> → commit → push. Chọn sẵn một con số để giải thích trong vấn đáp."]};
+ sub:["Kiểm tiến độ · 15′","<code>status</code> → <code>s3 check</code> → <code>grade</code> → commit → push. Chọn sẵn một con số để giải thích trong vấn đáp. Hoàn thiện báo cáo cá nhân và tự nộp link repo trên LMS trước <b>23:59 GMT+7 ngày học Day17</b>; xem <a href='../SUBMISSION.md'>SUBMISSION.md</a>."]};
 function tl(k){$$("#tl button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.k===k))});$("#tl-detail").innerHTML="<h3>"+tlText[k][0]+"</h3><div>"+tlText[k][1]+"</div>"}
 $$("#tl button").forEach(function(b){b.onclick=function(){tl(b.dataset.k)}}); tl("s1");
 

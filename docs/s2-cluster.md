@@ -2,6 +2,8 @@
 
 **40 phút · macOS / Linux / Windows · chỉ cần CPU · chỉ dùng thư viện chuẩn**
 
+Tương ứng **CP3–CP4** trong [CHECKPOINTS.md](../CHECKPOINTS.md). Khai báo MSSV theo [chuẩn bị](setup.md) và lưu/commit dự đoán trước matrix. Các phép đo và phân tích là bài cá nhân; deadline nằm trong [SUBMISSION.md](../SUBMISSION.md).
+
 Ba loại việc, sáu bậc. Mỗi bậc trả lời một câu hỏi mà bất kỳ hệ thống phục vụ model nào cũng gặp.
 
 | | Việc | Đại diện cho |
@@ -20,7 +22,7 @@ Lab ép start method `spawn` trên **mọi** hệ điều hành. Nhờ vậy Lin
 
 ## Bậc 1–4 · matrix
 
-1. Copy `templates/s2/predictions.yaml` sang `submission/s2/`, rồi **dự đoán** speed-up của 9 ô. Lưu file xong mới được chạy tiếp.
+1. Copy `templates/s2/predictions.yaml` sang `submission/s2/`, rồi **dự đoán** speed-up của 9 ô, kèm lý do. Lưu và commit file trước khi chạy matrix; giữ nguyên dự đoán khi đo lại.
 2. Chạy `python run.py s2 matrix`. Lần đầu sẽ có vài ô báo lỗi, và đó là chủ ý.
 3. Chạy `python run.py s2 spawn`. Script `demo_spawn.py` hỏng trên macOS và Windows. Sửa nó **mà không đổi start method**.
 4. Làm cho `run_processes` chạy được, viết `run_async`, rồi chạy lại matrix.
@@ -78,6 +80,8 @@ Cuối cùng, chạy `python run.py s2 export` để tạo `results/s2.json`.
   - giá trị `s` của Amdahl, và nó nói gì về phần không song song được;
   - so sánh policy A với B bằng số liệu từ chính lần chạy của bạn.
 - `results/s2.json`.
+
+Giữ cả `results/s2/matrix.json`, `scale_w1_processes.json`, `shard.json` và hai `autoscale_cpu_sim.json`, `autoscale_queue_sim.json` làm bằng chứng. Báo cáo `report/individual/MSSV_HoTen.md` dẫn đến dự đoán, FINDINGS và các kết quả này.
 
 ## Stretch
 

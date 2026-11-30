@@ -2,6 +2,8 @@
 
 **20 phút trong buổi · chủ đề tự do · định dạng tự do**
 
+Tương ứng **CP5** trong [CHECKPOINTS.md](../CHECKPOINTS.md). Đây là thiết kế cá nhân, dùng bằng chứng S1/S2 của bạn; quy định deadline và nộp link LMS nằm trong [SUBMISSION.md](../SUBMISSION.md).
+
 Chọn **một ứng dụng AI bạn quan tâm**: project cá nhân, capstone, ý tưởng startup, hoặc một hệ thống đã gặp trong khóa. Ứng dụng đó hiện đang chạy trên máy bạn cho một người dùng. Hãy thiết kế để nó phục vụ được **100× số người**, chịu được hỏng hóc, và có chi phí mà bạn giải thích được.
 
 Phần này không có đáp án đúng. Có thiết kế **tự nhất quán, có số liệu, có lý do**, và có thiết kế chỉ toàn khẩu hiệu.
@@ -44,7 +46,7 @@ Bạn chọn thứ tự, độ sâu và cách trình bày. Bài nộp có thể 
 
 1. **Ứng dụng và tải.** Ai dùng ứng dụng, mỗi request đi qua những bước nào? λ peak, mức chênh giữa giờ cao điểm và trung bình, SLO là bao nhiêu? Đây là **giả định**: hãy nói vì sao bạn tin vào nó.
 2. **Nút thắt.** Bước nào thuộc loại GPU-, CPU- hay IO-bound? Dẫn **ít nhất một con số từ ①** và **một từ ②**. Ví dụ: nếu tiền xử lý là Python thuần thì đường scaling ở ② nói gì về số process bạn cần?
-3. **Sizing.** `replicas = ⌈λ·share / (X·ρ)⌉` cho mỗi tầng, `L = λW`, và headroom `λ·T_cold`. Nếu ứng dụng có LLM, thêm VRAM = weights + KV cache.
+3. **Sizing.** Có ít nhất hai tầng trong `design.yaml`, tính `replicas = ⌈λ·share / (X·ρ)⌉` cho mỗi tầng, `L = λW`, và headroom `λ·T_cold`. Nếu ứng dụng có LLM, thêm VRAM = weights + KV cache.
 4. **Kiến trúc.** Vẽ ra. Mỗi tầng là Deployment, InferenceService, Job hay serverless? Scale theo tín hiệu nào, và tại sao **không** dùng CPU nếu đúng là không nên?
 5. **GPU.** Loại nào, bao nhiêu cái, và vì sao chọn riêng, time-slicing, MPS hay MIG? Có nhiều team dùng chung không, và quota (Kueue) thế nào?
 6. **Manifest.** 2–4 file YAML cho tầng quan trọng nhất. GPU phải là số nguyên. readinessProbe chỉ đạt khi model đã load xong.
@@ -67,6 +69,8 @@ submission/s3/
 - manifest có parse được không.
 
 Máy **không** chấm thiết kế có hay hay không, việc đó TA làm.
+
+Báo cáo `report/individual/MSSV_HoTen.md` dẫn đến `design.yaml`, file `DESIGN.*` thực tế và từng manifest. Giữ thiết kế chi tiết ở `submission/s3/`, tự viết và giải thích được các giả định. Nếu dùng fixture S1 dự phòng, khai rõ theo [docs/setup.md](setup.md).
 
 ## TA đánh giá điều gì
 
