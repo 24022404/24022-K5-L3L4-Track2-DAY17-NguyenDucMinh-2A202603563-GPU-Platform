@@ -49,7 +49,7 @@ Bạn chọn thứ tự, độ sâu và cách trình bày. Bài nộp có thể 
 3. **Sizing.** Có ít nhất hai tầng trong `design.yaml`, tính `replicas = ⌈λ·share / (X·ρ)⌉` cho mỗi tầng, `L = λW`, và headroom `λ·T_cold`. Nếu ứng dụng có LLM, thêm VRAM = weights + KV cache.
 4. **Kiến trúc.** Vẽ ra. Mỗi tầng là Deployment, InferenceService, Job hay serverless? Scale theo tín hiệu nào, và tại sao **không** dùng CPU nếu đúng là không nên?
 5. **GPU.** Loại nào, bao nhiêu cái, và vì sao chọn riêng, time-slicing, MPS hay MIG? Có nhiều team dùng chung không, và quota (Kueue) thế nào?
-6. **Manifest.** 2–4 file YAML cho tầng quan trọng nhất. GPU phải là số nguyên. readinessProbe chỉ đạt khi model đã load xong.
+6. **Manifest.** 2–4 file `.yaml` hoặc `.yml` cho tầng quan trọng nhất. Một file có thể chứa nhiều resource ngăn bằng `---`; checker đếm số file. Mỗi document phải là một mapping YAML, không để file rỗng. GPU phải là số nguyên. readinessProbe chỉ đạt khi model đã load xong.
 7. **Khi nó hỏng.** Ít nhất 3 tình huống **riêng của ứng dụng này**, không phải "server down". Mỗi tình huống: phát hiện bằng metric nào, phản ứng ra sao.
 8. **Chi phí.** GPU-giờ/ngày ở mức tối thiểu và ở peak, chi phí cho mỗi 1,000 request, và một phương án rẻ hơn kèm cái giá phải trả.
 

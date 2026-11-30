@@ -4,6 +4,14 @@
 
 Áp dụng cho **bài cá nhân**, đối chiếu [CHECKPOINTS.md](CHECKPOINTS.md). CP1 là bước chuẩn bị cung cấp bằng chứng môi trường; CP2 ứng với S1, CP3–CP4 ứng với S2, CP5 ứng với S3. Báo cáo `report/individual/MSSV_HoTen.md` dẫn đến các bằng chứng dưới đây, không có điểm báo cáo cộng thêm ngoài 100 điểm chính.
 
+## Trạng thái kiểm chứng ngưỡng GPU
+
+**Các ngưỡng speed-up S1 hiện là mục tiêu thực hành tạm thời, chưa được hiệu chuẩn bằng reference run trên từng lớp GPU.** `python run.py grade` hiển thị cảnh báo khi `GPU_THRESHOLDS_CALIBRATED` trong `grader/thresholds.py` còn `False`; điểm liên quan các ngưỡng này chỉ để tự kiểm. Việc dọn source và chạy kiểm tra CPU không thay thế một lượt train/inference trên GPU thật.
+
+Trước khi dùng các ngưỡng cho chấm chính thức, coach/TA cần đo baseline và các lượt tối ưu hợp lệ trên từng lớp GPU được hỗ trợ; giữ raw benchmark, phiên bản môi trường và commit; kiểm agreement/loss rồi chốt ngưỡng và công bố trước khi học viên làm bài. Chỉ sau đó mới đổi trạng thái hiệu chuẩn và cập nhật hash file tương ứng. Bảng phân bổ 100 điểm dưới đây giữ nguyên; không dùng mục tiêu chưa hiệu chuẩn để kết luận điểm S1 chính thức.
+
+## Phân bổ điểm
+
 | Phần | D | J | D chấm gì | J chấm gì |
 |---|---:|---:|---|---|
 | ① Một GPU | 25 | 10 | baseline hợp lệ trên GPU · ≥ 3 lượt tối ưu giữ đúng dự đoán · speed-up inference ≥ ngưỡng theo loại GPU · speed-up train và loss không tệ hơn · timing nhất quán · `s1.json` | `STACK.md` đúng tầng · `OPTIMISE.md` gọi tên nút thắt **trước** khi sửa · giải thích một bước không giúp gì |

@@ -11,4 +11,6 @@ Bắt đầu từ [README.md](../README.md), rồi theo [CHECKPOINTS.md](../CHEC
 
 Các quy định nộp bài và chấm điểm nằm tại root: [RULES.md](../RULES.md), [RUBRIC.md](../RUBRIC.md), [SUBMISSION.md](../SUBMISSION.md). Bản đồ code nằm trong [src/README.md](../src/README.md), mẫu báo cáo trong [report/individual/](../report/individual/README.md).
 
+Coach có thể chạy `python -m unittest discover -s tests -v` để kiểm tra ràng buộc worker, manifest và cảnh báo điểm GPU. Các test hạ tầng dùng thư mục tạm, không chứa lời giải cho bài tập hoặc số đo GPU, và không thay thế reference run thật.
+
 Quy ước tổ chức repo dựa trên [skeleton-lab](https://github.com/khvavuong/skeleton-lab) và [quy ước chung cho repo lab và bài nộp](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit). CLI được tổ chức trong `src/`; bài này giữ `lab/`, `submission/`, `results/` theo contract của bộ chấm. Báo cáo cá nhân dẫn đến các bằng chứng ở những đường dẫn đó.

@@ -94,12 +94,19 @@ def evaluate() -> list[tuple[str, bool, str]]:
     add("≥ 3 failure modes with detect + respond", len(fm) >= 3, f"{len(fm)} complete")
 
     docs = []
-    for p in sorted((S3 / "manifests").glob("*.y*ml")) if (S3 / "manifests").exists() else []:
+    manifest_dir = S3 / "manifests"
+    files = sorted(p for p in manifest_dir.glob("*") if p.is_file() and p.suffix.lower() in (".yaml", ".yml"))
+    add("2–4 manifest files", 2 <= len(files) <= 4, f"{len(files)} file(s)")
+    for p in files:
         try:
-            docs += [x for x in yaml.safe_load_all(p.read_text(encoding="utf-8")) if x]
+            resources = [x for x in yaml.safe_load_all(p.read_text(encoding="utf-8")) if x is not None]
         except yaml.YAMLError as e:
             add(f"manifest {p.name} parses", False, str(e).splitlines()[0])
-    add("2–4 manifests", 2 <= len(docs) <= 6, f"{len(docs)} document(s)")
+            continue
+        if not resources or not all(isinstance(x, dict) for x in resources):
+            add(f"manifest {p.name} contains resource mappings", False, "empty or non-mapping YAML document")
+            continue
+        docs += resources
     gpu_vals = [v for k, v in (kv for doc in docs for kv in _walk(doc)) if k.endswith("nvidia.com/gpu")]
     add("every nvidia.com/gpu is a whole number", all(isinstance(v, int) or (isinstance(v, str) and v.isdigit()) for v in gpu_vals),
         f"found {gpu_vals}" if gpu_vals else "no GPU requested (fine if your design says why)")

@@ -26,13 +26,15 @@ S1 chạy trên môi trường GPU theo [hướng dẫn chuẩn bị](../docs/se
 
 - `submission/student.txt`: một dòng MSSV, dùng cùng giá trị ở mọi môi trường trước khi đo.
 - `data/cifar10k.npz`: dữ liệu do `python run.py s1 data` tạo.
-- `submission/s2/predictions.yaml`: dự đoán tự viết, lưu và commit trước matrix.
+- `submission/s2/predictions.yaml`: `n_workers` nguyên dương và dự đoán tương ứng, lưu và commit trước matrix. `matrix --n` nếu có phải khớp số worker đã chọn.
 - `results/s1.json`: throughput/cold start từ S1 cho S2/S3; fixture chỉ dùng theo quy định dự phòng.
 - `submission/s3/design.yaml` và `manifests/`: thiết kế tự viết, checker dùng thêm `results/s1.json` và `results/s2.json`.
 
 ## Output
 
 Lệnh kiểm tra sinh `results/env.json`, `results/local.json`. Benchmark và phép đo sinh `results/s1/`, `results/s2/`; lệnh export sinh `results/s1.json`, `results/s2.json`. `python run.py grade` sinh `results/score_public.json`, là điểm ước tính phần script. Giữ nguyên số đo do lệnh sinh ra; kết quả có lỗi là bằng chứng để đọc và sửa starter, không sửa JSON để che lỗi.
+
+`check local` in số worker gợi ý và lưu `suggested_n_workers`; matrix dùng `n_workers` bạn đã ghi trong dự đoán. `grade` hiển thị cảnh báo khi ngưỡng GPU còn chưa hiệu chuẩn; xem [RUBRIC.md](../RUBRIC.md) để phân biệt mục tiêu thực hành với điểm chính thức.
 
 ## File học viên được sửa
 

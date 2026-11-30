@@ -21,7 +21,7 @@
 ## CP3 — Dự đoán và đo các cách chạy song song
 
 - **Mục tiêu:** chọn threads, processes hoặc async theo bản chất công việc; thuộc 40 phút S2, chấm cùng CP4.
-- **Cần làm:** copy `templates/s2/predictions.yaml` thành `submission/s2/predictions.yaml`, tự điền chín dự đoán và lý do, lưu và commit **trước khi đo matrix**. Đọc [docs/s2-cluster.md](docs/s2-cluster.md), chạy `python run.py s2 matrix`, sửa `lab/s2/demo_spawn.py` và `lab/s2/executors.py` để process/async chạy đúng rồi đo lại. Chạy `python run.py s2 scale --w w1 --mode processes --ns 1,2,4,8` và fit Amdahl.
+- **Cần làm:** xem số worker gợi ý bằng `python run.py check local`; copy `templates/s2/predictions.yaml` thành `submission/s2/predictions.yaml`, chọn `n_workers` nguyên dương rồi tự điền chín dự đoán và lý do cho số worker đó, lưu và commit **trước khi đo matrix**. Đọc [docs/s2-cluster.md](docs/s2-cluster.md), chạy `python run.py s2 matrix`, sửa `lab/s2/demo_spawn.py` và `lab/s2/executors.py` để process/async chạy đúng rồi đo lại. Chạy `python run.py s2 scale --w w1 --mode processes --ns 1,2,4,8` và fit Amdahl.
 - **Sản phẩm:** dự đoán ban đầu, commit dự đoán, `results/s2/matrix.json`, `results/s2/scale_w1_processes.json`; phần dự đoán so với số đo và hệ số `s` trong `submission/s2/FINDINGS.md`.
 - **Cần hiểu:** GIL, thư viện C nhả GIL, IO-bound, `spawn` import lại module, khả năng pickle, giới hạn concurrency, thứ tự kết quả và phần không song song được theo Amdahl.
 - **Tự kiểm tra:** `python run.py s2 spawn` chạy thành công; matrix đủ 12/12 ô, có đường scaling cho 1/2/4/8 process; giải thích được các ô đoán sai. Giữ nguyên file dự đoán ban đầu khi chạy lại matrix; dự đoán sai không bị trừ điểm.

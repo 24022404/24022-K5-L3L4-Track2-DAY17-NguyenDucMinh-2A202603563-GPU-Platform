@@ -62,7 +62,12 @@ def cmd_check(a):
             print("  " + BAD(f"✗ local IO server: {e}  (try another port: set LAB_PORT=29171)"))
         if io_ok:
             print("  local IO server " + OK("✓"))
-        write_json(RESULTS / "local.json", fingerprint() | {"spawn_ok": spawn_ok, "io_ok": io_ok, "py_ok": ok})
+        from lab.s2.measure import cores
+        n = cores()
+        print(f"  matrix workers {n} (suggested; write n_workers in predictions.yaml before measuring)")
+        write_json(RESULTS / "local.json", fingerprint() | {
+            "spawn_ok": spawn_ok, "io_ok": io_ok, "py_ok": ok, "suggested_n_workers": n,
+        })
 
 
 # ---------------------------------------------------------------- s1
@@ -117,6 +122,28 @@ def _cold_s() -> tuple[float, str]:
     return float(read_json(FIXTURES / "s1_example.json")["T_cold_s"]), "fixtures/s1_example.json (fallback)"
 
 
+def _matrix_workers(pred, requested: int | None) -> int:
+    """Use the worker count the student predicted, before any measurement starts."""
+    import yaml
+
+    try:
+        predictions = yaml.safe_load(pred.read_text(encoding="utf-8"))
+    except yaml.YAMLError as error:
+        raise SystemExit(f"Invalid {pred.name}: {error}") from error
+    n = predictions.get("n_workers") if isinstance(predictions, dict) else None
+    if type(n) is not int or n < 1:
+        raise SystemExit(
+            "Set n_workers to a positive integer in submission/s2/predictions.yaml "
+            "before measuring. check local prints a suggested count."
+        )
+    if requested is not None and requested != n:
+        raise SystemExit(
+            f"--n {requested} differs from the prediction n_workers={n}. "
+            f"Use --n {n} or omit --n; keep your original predictions."
+        )
+    return n
+
+
 def cmd_s2(a):
     from lab.s2 import measure as M
     if a.what == "spawn":
@@ -128,7 +155,7 @@ def cmd_s2(a):
         pred = SUBMISSION / "s2" / "predictions.yaml"
         if not pred.exists():
             sys.exit("Write submission/s2/predictions.yaml FIRST (template in templates/s2/). Predict, then measure.")
-        n = a.n or M.cores()
+        n = _matrix_workers(pred, a.n)
         modes = ["sequential", "threads", "processes", "async"]
         res = {}
         with M.IOServer():
@@ -244,6 +271,10 @@ def cmd_status(a):
 
 def cmd_grade(a):
     from grader.evaluate import main
+    from grader.thresholds import GPU_THRESHOLDS_CALIBRATED
+    if not GPU_THRESHOLDS_CALIBRATED:
+        print(BAD("GPU speed-up targets are provisional: not calibrated for official grading yet."))
+        print(DIM("See RUBRIC.md. This self-check is a practice estimate, not a calibrated GPU score."))
     main()
 
 
