@@ -2,6 +2,8 @@
 
 **40 phút · macOS / Linux / Windows · chỉ cần CPU · chỉ dùng thư viện chuẩn**
 
+Tương ứng **CP3–CP4** trong [CHECKPOINTS.md](../CHECKPOINTS.md). Khai báo MSSV theo [chuẩn bị](setup.md) và lưu/commit dự đoán trước matrix. Các phép đo và phân tích là bài cá nhân; deadline nằm trong [SUBMISSION.md](../SUBMISSION.md).
+
 Ba loại việc, sáu bậc. Mỗi bậc trả lời một câu hỏi mà bất kỳ hệ thống phục vụ model nào cũng gặp.
 
 | | Việc | Đại diện cho |
@@ -20,11 +22,13 @@ Lab ép start method `spawn` trên **mọi** hệ điều hành. Nhờ vậy Lin
 
 ## Bậc 1–4 · matrix
 
-1. Copy `templates/s2/predictions.yaml` sang `submission/s2/`, rồi **dự đoán** speed-up của 9 ô. Lưu file xong mới được chạy tiếp.
+1. Chạy `python run.py check local` để xem số worker gợi ý. Copy `templates/s2/predictions.yaml` sang `submission/s2/`, chọn `n_workers` là số nguyên dương, rồi **dự đoán** speed-up của 9 ô cho đúng số worker đó, kèm lý do. Lưu và commit file trước khi chạy matrix; giữ nguyên dự đoán khi đo lại.
 2. Chạy `python run.py s2 matrix`. Lần đầu sẽ có vài ô báo lỗi, và đó là chủ ý.
 3. Chạy `python run.py s2 spawn`. Script `demo_spawn.py` hỏng trên macOS và Windows. Sửa nó **mà không đổi start method**.
 4. Làm cho `run_processes` chạy được, viết `run_async`, rồi chạy lại matrix.
 5. Chạy `python run.py s2 scale --w w1 --mode processes --ns 1,2,4,8` để có đường cong S(n). Fit định luật Amdahl `S(n) = 1 / (s + (1−s)/n)` để tìm `s`.
+
+`s2 matrix` lấy số worker từ `n_workers` trong dự đoán. Nếu truyền thêm `--n`, giá trị phải khớp; CLI dừng trước khi đo nếu hai giá trị khác nhau hoặc dự đoán còn để `n_workers: 0`. Ví dụ, nếu đã dự đoán cho 4 worker thì dùng `python run.py s2 matrix --n 4`, hoặc bỏ `--n` để lấy 4 từ file. Lệnh `s2 scale` là thí nghiệm riêng với các số process trong `--ns`, không yêu cầu đổi dự đoán matrix.
 
 <details><summary>Gợi ý · matrix</summary>
 
@@ -78,6 +82,8 @@ Cuối cùng, chạy `python run.py s2 export` để tạo `results/s2.json`.
   - giá trị `s` của Amdahl, và nó nói gì về phần không song song được;
   - so sánh policy A với B bằng số liệu từ chính lần chạy của bạn.
 - `results/s2.json`.
+
+Giữ cả `results/s2/matrix.json`, `scale_w1_processes.json`, `shard.json` và hai `autoscale_cpu_sim.json`, `autoscale_queue_sim.json` làm bằng chứng. Báo cáo `report/individual/MSSV_HoTen.md` dẫn đến dự đoán, FINDINGS và các kết quả này.
 
 ## Stretch
 
