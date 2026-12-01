@@ -1,14 +1,8 @@
 # Luật làm bài · Lab 17
 
-## Hình thức và liêm chính
+## Hình thức
 
-Đây là **bài cá nhân**. Bạn có thể trao đổi khái niệm và cách đọc lỗi; code, số đo, dự đoán, phân tích và thiết kế nộp phải phản ánh phần việc bạn tự làm và tự giải thích được. Không sao chép bài, nhận bài làm thay hoặc nộp kết quả của máy người khác. Ghi nguồn khi tham khảo code, dữ liệu, tài liệu bên ngoài.
-
-## AI và công cụ
-
-Được dùng công cụ AI để hỏi khái niệm, đọc lỗi hoặc nhận gợi ý cách viết code. Bạn phải tự kiểm chứng gợi ý bằng code và phép đo của mình, ghi công cụ cùng mục đích sử dụng trong báo cáo cá nhân.
-
-Không dùng AI để tạo số đo, sửa file kết quả, viết `OPTIMISE.md`, `FINDINGS.md`, `DESIGN.*` hoặc báo cáo cá nhân thay mình. Không yêu cầu AI viết lại dự đoán sau khi đã xem kết quả.
+Đây là **bài cá nhân**. Bạn có thể trao đổi khái niệm và cách đọc lỗi; code, số đo, dự đoán, phân tích và thiết kế nộp phải phản ánh phần việc bạn tự làm. Ghi nguồn khi tham khảo code, dữ liệu, tài liệu bên ngoài.
 
 ## Đo trước, sửa sau và giữ bằng chứng
 
