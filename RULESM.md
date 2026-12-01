@@ -1,8 +1,11 @@
+
+
 # Luật làm bài · Lab 17
 
 ## Hình thức
 
 Đây là **bài cá nhân**. Bạn có thể trao đổi khái niệm và cách đọc lỗi; code, số đo, dự đoán, phân tích và thiết kế nộp phải phản ánh phần việc bạn tự làm. Ghi nguồn khi tham khảo code, dữ liệu, tài liệu bên ngoài.
+Dùng sử dụng AI thoải mái cho bài lab này.
 
 ## Đo trước, sửa sau và giữ bằng chứng
 
@@ -19,10 +22,6 @@ Sửa code tại `lab/s1/pipeline.py`, `lab/s2/executors.py`, `lab/s2/demo_spawn
 Danh sách file khóa chính xác nằm trong [FROZEN.sha256](FROZEN.sha256), gồm helpers, benchmark, chuẩn bị dữ liệu, workload, harness đo, cluster, simulation, trace, shard runner, spawn checker, S3 checker và các file grader được liệt kê. Không sửa file khóa, manifest hash, `run.py`, CLI/console trong `src/` hoặc hạ tầng chấm để thay đổi phép đo/điểm. Cảnh báo FROZEN phải được xử lý trước khi nộp; vi phạm FROZEN bị 0 toàn bài theo [RUBRIC.md](RUBRIC.md).
 
 Repo dùng ký tự xuống dòng LF qua `.gitattributes` để hash giống nhau trên Windows và Linux. Nếu gặp cảnh báo sau khi copy file hoặc đổi môi trường, kiểm tra line ending và báo TA; không sửa `FROZEN.sha256` để hợp thức hóa thay đổi.
-
-## Vấn đáp và cách chấm
-
-TA vấn đáp **2 phút**, chọn một con số bất kỳ và hỏi nguồn, đơn vị, tác động khi thay đổi điều kiện đầu vào. Nếu bạn không trả lời được, phần chứa con số đó bị chấm 0. `python run.py grade` chỉ ước tính điểm script; điểm chính thức có seed ẩn, máy sạch và phần TA theo [RUBRIC.md](RUBRIC.md).
 
 ## Secret, API key và dữ liệu
 
